@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Interview – InterviewIQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="app-shell" class="app-shell">
+        <div id="live-root">
+            <div class="loading-box"><span class="spinner"></span><span>Loading interview session...</span></div>
+        </div>
+    </div>
+
+    <div id="submit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+        <div class="modal-card">
+            <h2 id="submit-modal-title" style="font-size:1.2rem;">Submit Interview?</h2>
+            <p id="submit-modal-summary" class="mt-2" style="color:var(--text-muted); font-size:0.93rem;"></p>
+            <div class="modal-actions">
+                <button id="cancel-submit-btn" type="button" class="btn btn-secondary">Continue Answering</button>
+                <button id="confirm-submit-btn" type="button" class="btn btn-primary">Confirm &amp; Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/live-interview.js"></script>
+</body>
+</html>

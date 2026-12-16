@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "InterviewIQ API Collection",
+    "description": "End-to-end API testing collection for InterviewIQ (Session Cookie Auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "sessionId",
+      "value": "1"
+    },
+    {
+      "key": "questionId",
+      "value": "1"
+    },
+    {
+      "key": "roadmapItemId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"Secret123\",\n  \"targetRole\": \"JAVA_DEVELOPER\",\n  \"preferredDifficulty\": \"INTERMEDIATE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login (Stores JSESSIONID Cookie)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav@example.com\",\n  \"password\": \"Secret123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Current User",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "4. Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dashboard"
+      }
+    },
+    {
+      "name": "5. Question Bank - Roles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/question-bank/roles"
+      }
+    },
+    {
+      "name": "6. Question Bank - Topics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/question-bank/topics"
+      }
+    },
+    {
+      "name": "7. Question Bank - Filtered Questions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/question-bank/questions?role=JAVA_DEVELOPER&difficulty=BEGINNER"
+      }
+    },
+    {
+      "name": "8. Start Mock Interview",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/interviews/start",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"JAVA_DEVELOPER\",\n  \"difficulty\": \"MIXED\",\n  \"topicIds\": [1, 2, 3],\n  \"questionCount\": 5,\n  \"durationMinutes\": 15\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Get Active Interview Session",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/interviews/{{sessionId}}"
+      }
+    },
+    {
+      "name": "10. Save Answer",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/interviews/{{sessionId}}/answers/{{questionId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answerText\": \"The JVM executes compiled bytecode for platform independence, the JRE provides runtime libraries with the JVM, and the JDK adds development tools such as the javac compiler.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Submit Interview",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/interviews/{{sessionId}}/submit"
+      }
+    },
+    {
+      "name": "12. Get Interview Results",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/interviews/{{sessionId}}/results"
+      }
+    },
+    {
+      "name": "13. Interview History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/interviews/history"
+      }
+    },
+    {
+      "name": "14. Skill Analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics/skills"
+      }
+    },
+    {
+      "name": "15. Get Learning Roadmap",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/roadmap"
+      }
+    },
+    {
+      "name": "16. Update Roadmap Item Status",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/roadmap/{{roadmapItemId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+        }
+      }
+    },
+    {
+      "name": "17. Auth - Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}

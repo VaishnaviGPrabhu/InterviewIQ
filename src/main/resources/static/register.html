@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account – InterviewIQ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-header">
+            <a href="/index.html" class="brand-mark" style="text-decoration:none;">
+                <span class="brand-icon">IQ</span>
+                <span>InterviewIQ</span>
+            </a>
+            <h1>Create your account</h1>
+            <p>Start tracking mock interviews, skill gaps, and study plans.</p>
+        </div>
+
+        <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="register-form" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" class="form-control" placeholder="e.g. Aarav Sharma" required minlength="2">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input id="password" name="password" type="password" class="form-control" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="targetRole">Target Role</label>
+                    <select id="targetRole" name="targetRole" class="form-select">
+                        <option value="JAVA_DEVELOPER">Java Developer</option>
+                        <option value="SOFTWARE_DEVELOPER">Software Developer</option>
+                        <option value="DATA_SCIENTIST">Data Scientist</option>
+                        <option value="AI_ML_ENGINEER">AI/ML Engineer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="preferredDifficulty">Preferred Level</label>
+                    <select id="preferredDifficulty" name="preferredDifficulty" class="form-select">
+                        <option value="BEGINNER">Beginner</option>
+                        <option value="INTERMEDIATE" selected>Intermediate</option>
+                        <option value="ADVANCED">Advanced</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="register-btn" type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="mt-3" style="text-align:center; font-size:0.9rem; color:var(--text-muted);">
+            Already registered? <a href="/login.html">Sign in</a>
+        </p>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
