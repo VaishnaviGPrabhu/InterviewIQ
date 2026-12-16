@@ -1,6 +1,4 @@
-# InterviewIQ – Beginner-Friendly Project Explanation
-
-This guide explains how **InterviewIQ** works from top to bottom so you can confidently present and defend every design choice in technical interviews.
+# InterviewIQ – Project Explanation
 
 ---
 
